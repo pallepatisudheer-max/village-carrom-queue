@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="login-wrap card">
+  <div class="eyebrow muted">BOARD MANAGER</div>
+  <h1>Admin access</h1>
+  <p class="hero-copy">Enter the manager PIN to start matches and update the queue.</p>
+  <form method="post" class="register-form">
+    <label>Manager PIN<input name="pin" type="password" inputmode="numeric" placeholder="Enter PIN" required autofocus></label>
+    <button class="button button-primary full-button" type="submit">Open manager controls <span>→</span></button>
+  </form>
+  <a class="back-link" href="{{ url_for('index') }}">← Back to public queue</a>
+</section>
+{% endblock %}

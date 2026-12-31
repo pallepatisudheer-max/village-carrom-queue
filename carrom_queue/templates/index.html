@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+  <div class="eyebrow"><span class="live-dot"></span> COMMUNITY CARROM BOARD</div>
+  <h1>Play fair.<br><span>Take your turn.</span></h1>
+  <p class="hero-copy">Register your two-player team and see exactly who is next. The earliest registered team gets the first chance.</p>
+</section>
+
+<section class="register-card card">
+  <div class="section-heading">
+    <div><div class="eyebrow muted">JOIN THE LINE</div><h2>Register your team</h2></div>
+    <span class="step-badge">01 / 02</span>
+  </div>
+  <form action="{{ url_for('register') }}" method="post" class="register-form">
+    <label>Player 1<input name="player_one" type="text" maxlength="40" placeholder="Enter first player's name" required autocomplete="name"></label>
+    <div class="and-divider"><span>+</span></div>
+    <label>Player 2<input name="player_two" type="text" maxlength="40" placeholder="Enter partner's name" required></label>
+    <button class="button button-primary full-button" type="submit">Join the queue <span>→</span></button>
+  </form>
+  <p class="privacy-note">No account or phone number needed. Just enter both names. You can register more than once; entries from the same browser/device are placed at the end of the waiting list so other devices get priority.</p>
+</section>
+
+<section class="share-card card">
+  <div class="share-copy">
+    <div class="eyebrow muted">QUICK ACCESS</div>
+    <h3>Share this queue</h3>
+    <p>Show this QR code near the carrom board so friends can scan and register.</p>
+    <button class="button button-outline" id="show-qr" type="button">Show QR code <span>▦</span></button>
+  </div>
+  <div class="qr-modal" id="qr-modal" hidden role="dialog" aria-modal="true" aria-labelledby="qr-title">
+    <div class="qr-dialog">
+      <button class="qr-close" id="close-qr" type="button" aria-label="Close QR code">×</button>
+      <div class="eyebrow muted">SCAN TO JOIN</div>
+      <h3 id="qr-title">Village Carrom Queue</h3>
+      <img src="{{ url_for('queue_qr') }}" alt="QR code to open the carrom queue" class="qr-image">
+      <p class="qr-help">Scan with your phone camera to open the registration page.</p>
+      <code class="qr-address">{{ access_url }}</code>
+      <a class="button button-primary full-button" href="{{ url_for('queue_qr') }}" download="village-carrom-queue-qr.png">Download QR image</a>
+    </div>
+  </div>
+</section>
+
+<section class="queue-section" id="queue-board">
+  <div class="section-heading queue-title-row">
+    <div><div class="eyebrow muted">LIVE BOARD STATUS</div><h2>Who's playing?</h2></div>
+    <span class="live-pill"><span class="live-dot"></span> LIVE</span>
+  </div>
+  <div class="current-card card" id="current-card">
+    <div class="current-label">NOW PLAYING</div>
+    <div class="current-team" id="current-team">Loading board…</div>
+    <div class="current-sub" id="current-sub">Checking the latest queue</div>
+    <div class="match-clock" id="match-clock" aria-live="polite">Match timer: --:--</div>
+  </div>
+  <div class="waiting-card card">
+    <div class="waiting-heading"><h3>Waiting list</h3><span class="count-pill" id="waiting-count">0 teams</span></div>
+    <div id="waiting-list" class="waiting-list"><div class="empty-state">Loading the queue…</div></div>
+  </div>
+  <p class="refresh-note"><span class="refresh-icon">↻</span> This board refreshes automatically every 5 seconds.</p>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='app.js') }}"></script>{% endblock %}

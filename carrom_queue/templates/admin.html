@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="admin-hero">
+  <div><div class="eyebrow"><span class="live-dot"></span> MANAGER CONTROL PANEL</div><h1>Manage the board</h1><p class="hero-copy">Start the first team, finish a match, or move to the next team.</p></div>
+  <form method="post" action="{{ url_for('admin_logout') }}"><button class="button button-quiet" type="submit">Log out</button></form>
+</section>
+
+<section class="admin-current card">
+  <div class="current-label">CURRENT MATCH</div>
+  {% if current %}
+    <div class="current-team">{{ current.player_one }} <span>&</span> {{ current.player_two }}</div>
+    <p class="admin-registered-time">Registered: {{ current.created_at|india_time }}</p>
+    <p class="admin-registered-time">Match duration: {{ current.duration_minutes }} minutes{% if current.started_at %} · Started: {{ current.started_at|india_time }}{% endif %}</p>
+    <div class="admin-actions">
+      <form method="post" action="{{ url_for('admin_action', action='finish') }}"><button class="button button-primary" type="submit">Finish & call next →</button></form>
+      <form method="post" action="{{ url_for('admin_action', action='skip') }}"><button class="button button-outline" type="submit">Skip this team</button></form>
+    </div>
+  {% else %}
+    <div class="current-team">No match in progress</div>
+    <p class="current-sub">Start the earliest team in the waiting list.</p>
+    <form method="post" action="{{ url_for('admin_action', action='start') }}" class="start-match-form"><label>Match time<select name="duration">{% for minutes in duration_options %}<option value="{{ minutes }}" {% if minutes == 20 %}selected{% endif %}>{{ minutes }} minutes</option>{% endfor %}</select></label><button class="button button-primary" type="submit" {% if not waiting %}disabled{% endif %}>Start next team →</button></form>
+  {% endif %}
+</section>
+
+<section class="waiting-card card admin-waiting">
+  <div class="waiting-heading"><h3>Waiting list</h3><span class="count-pill">{{ waiting|length }} teams</span></div>
+  {% if waiting %}
+    <div class="waiting-list">
+      {% for team in waiting %}
+      <div class="waiting-row">
+        <span class="position">{{ loop.index }}</span>
+        <div class="waiting-details">
+          <div class="waiting-names"><strong>{{ team.player_one }}</strong><span>& {{ team.player_two }}</span></div>
+          <div class="registered-time">Registered: {{ team.created_at|india_time }}</div>
+        </div>
+        <form method="post" action="{{ url_for('admin_action', action='remove') }}" onsubmit="return confirm('Remove this team from the waiting list?');">
+          <input type="hidden" name="team_id" value="{{ team.id }}">
+          <button class="remove-button" type="submit" aria-label="Remove team">×</button>
+        </form>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}<div class="empty-state">No teams are waiting right now.</div>{% endif %}
+</section>
+<p class="admin-tip">Tip: Keep this manager page open near the carrom board. Everyone else can watch the public queue from their phones.</p>
+{% endblock %}
