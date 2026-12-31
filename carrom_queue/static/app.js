@@ -11,7 +11,8 @@
   let lastQueueSignature = null;
   let lastPlayingId = null;
   let timerInterval = null;
-  let remainingSeconds = null;\n  let serverClockOffsetMs = 0;
+  let remainingSeconds = null;
+  let serverClockOffsetMs = 0;
 
   if (showQr && qrModal) {
     showQr.addEventListener('click', () => { qrModal.hidden = false; });
@@ -108,5 +109,6 @@
     }
   }
   refreshQueue();
-  window.setInterval(refreshQueue, 5000);\n  window.setInterval(updateWaitingAges, 1000);
+  window.setInterval(refreshQueue, 5000);
+  window.setInterval(updateWaitingAges, 1000);
 })();
