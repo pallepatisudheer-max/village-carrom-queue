@@ -193,3 +193,7 @@ body {
 .start-match-form label { display:grid; gap:6px; color:var(--muted); font-size:12px; font-weight:700; }
 .start-match-form select { min-height:43px; padding:0 12px; border:1px solid #d8e3d9; border-radius:10px; background:white; color:var(--ink); font:inherit; }
 @media(max-width:520px) { .current-team .player-highlight { margin:3px 0; } .team-amp { margin:0 5px; } .start-match-form { align-items:stretch; flex-direction:column; } .start-match-form select { width:100%; } }
+
+/* Live registration waiting-time counter */
+.waiting-age-line { margin-top: 5px; color: var(--muted, #68736d); font-size: .82rem; }
+.waiting-age-line strong { display: inline-block; margin-left: 4px; color: #16734d; font-variant-numeric: tabular-nums; font-weight: 800; letter-spacing: .04em; }

@@ -11,7 +11,7 @@
   let lastQueueSignature = null;
   let lastPlayingId = null;
   let timerInterval = null;
-  let remainingSeconds = null;
+  let remainingSeconds = null;\n  let serverClockOffsetMs = 0;
 
   if (showQr && qrModal) {
     showQr.addEventListener('click', () => { qrModal.hidden = false; });
@@ -26,11 +26,27 @@
   function formatRegistrationTime(isoString) {
     const date = new Date(isoString);
     if (Number.isNaN(date.getTime())) return 'Time unavailable';
-    return `${new Intl.DateTimeFormat('en-IN', { day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit', hour12:true, timeZone:'Asia/Kolkata' }).format(date)} IST`;
+    return `${new Intl.DateTimeFormat('en-IN', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:true, timeZone:'Asia/Kolkata' }).format(date)} IST`;
   }
   function clockText(seconds) {
     const safe = Math.max(0, seconds || 0);
     return `${String(Math.floor(safe / 60)).padStart(2,'0')}:${String(safe % 60).padStart(2,'0')}`;
+  }
+  function elapsedText(seconds) {
+    const safe = Math.max(0, Math.floor(seconds || 0));
+    const hours = Math.floor(safe / 3600);
+    const minutes = Math.floor((safe % 3600) / 60);
+    const secs = safe % 60;
+    return `${String(hours).padStart(2,'0')}:${String(minutes).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+  }
+  function updateWaitingAges() {
+    const now = Date.now() + serverClockOffsetMs;
+    document.querySelectorAll('[data-registered-at]').forEach((node) => {
+      const registeredAt = Date.parse(node.dataset.registeredAt);
+      if (!Number.isNaN(registeredAt)) {
+        node.textContent = elapsedText((now - registeredAt) / 1000);
+      }
+    });
   }
   function startCountdown(seconds) {
     remainingSeconds = seconds;
@@ -80,7 +96,8 @@
         waitingList.innerHTML = data.queue.length ? data.queue.map((team, index) => `
           <div class="waiting-row" style="--row-index:${index}"><span class="position">${team.position}</span>
             <div class="waiting-details"><div class="waiting-names"><strong class="player-highlight">${escapeHtml(team.player_one)}</strong><span>&</span><strong class="player-highlight">${escapeHtml(team.player_two)}</strong></div>
-            <div class="registered-time">Registered: ${formatRegistrationTime(team.created_at)}</div></div></div>`).join('')
+            <div class="registered-time">Registered: ${formatRegistrationTime(team.created_at)}</div>
+            <div class="waiting-age-line">Waiting for <strong data-registered-at="${escapeHtml(team.created_at)}">00:00:00</strong></div></div></div>`).join('')
           : '<div class="empty-state">No teams waiting. Be the first to register!</div>';
         waitingList.classList.remove('queue-updated'); void waitingList.offsetWidth; waitingList.classList.add('queue-updated');
         lastQueueSignature = signature;
@@ -91,5 +108,5 @@
     }
   }
   refreshQueue();
-  window.setInterval(refreshQueue, 5000);
+  window.setInterval(refreshQueue, 5000);\n  window.setInterval(updateWaitingAges, 1000);
 })();

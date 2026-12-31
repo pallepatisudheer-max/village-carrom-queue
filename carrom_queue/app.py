@@ -38,7 +38,7 @@ def format_india_time(value):
         return ""
     if value.tzinfo is None:
         value = value.replace(tzinfo=timezone.utc)
-    return value.astimezone(INDIA_TZ).strftime("%d %b, %I:%M %p IST")
+    return value.astimezone(INDIA_TZ).strftime("%d %b %Y, %I:%M:%S %p IST")
 
 app.jinja_env.filters["india_time"] = format_india_time
 db = SQLAlchemy(app)
@@ -179,7 +179,7 @@ def queue_api():
     waiting = [team for team in teams if team.status == "queued"]
     return jsonify({"playing": playing.as_dict() if playing else None,
                     "queue": [team.as_dict(position=i) for i, team in enumerate(waiting, start=1)],
-                    "updated_at": utcnow().isoformat() + "Z"})
+                    "server_now": utcnow().isoformat() + "Z"})
 
 
 @app.route("/admin/login", methods=["GET", "POST"])

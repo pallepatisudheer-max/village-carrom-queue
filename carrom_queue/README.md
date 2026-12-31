@@ -6,7 +6,8 @@ A mobile-friendly shared queue for one village carrom board.
 
 - Anyone can register an unlimited number of teams.
 - Each team contains two different player names.
-- Every registration stores its exact timestamp and displays it in India Standard Time (IST).
+- Every registration stores its exact timestamp and displays the full date and time in India Standard Time (IST), including seconds.
+- The public waiting list shows a live elapsed waiting-time counter (HH:MM:SS) for each waiting team. It updates every second and continues correctly after refresh using the saved server timestamp.
 - The first registration from a browser/device keeps normal first-come priority.
 - Further registrations from the same browser/device are accepted, but are placed after normal first-time-device registrations in the waiting list.
 - Device recognition uses a persistent browser cookie. It is a practical deterrent, not secure device identity: clearing cookies, private browsing, or switching browsers can bypass it. Phone OTP would be needed for stronger identity checks.
